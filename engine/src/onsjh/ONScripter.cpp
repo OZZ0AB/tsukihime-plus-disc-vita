@@ -292,6 +292,23 @@ void ONScripter::openAudio(int freq)
 {
     Mix_CloseAudio();
 
+    // SDL_mixer keeps optional format loaders (OGG/MP3) separate from the
+    // audio device. Initialize them explicitly on Vita; relying on implicit
+    // initialization can leave music and OGG sound effects silent.
+    int mixer_init_flags = MIX_INIT_OGG;
+#ifdef MIX_INIT_MP3
+    mixer_init_flags |= MIX_INIT_MP3;
+#endif
+#ifdef MIX_INIT_FLAC
+    mixer_init_flags |= MIX_INIT_FLAC;
+#endif
+#ifdef MIX_INIT_OPUS
+    mixer_init_flags |= MIX_INIT_OPUS;
+#endif
+    int mixer_initialized = Mix_Init( mixer_init_flags );
+    if ( (mixer_initialized & mixer_init_flags) != mixer_init_flags )
+        utils::printError("SDL_mixer format loaders unavailable: %s\n", Mix_GetError());
+
     if ( Mix_OpenAudio( (freq<0)?44100:freq, MIX_DEFAULT_FORMAT, MIX_DEFAULT_CHANNELS, DEFAULT_AUDIOBUF ) < 0 ){      
         utils::printError("Couldn't open audio device!\n"
             "  reason: [%s].\n", SDL_GetError());

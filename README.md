@@ -99,7 +99,7 @@ This repository builds the `plus-disc` edition by default. The shared engine als
 
 ## Validation and limits
 
-The native VPK builds successfully. Host checks compare all four stories' visible English text and click waits with the input scripts, verify all label destinations and media hashes, and exercise the generated strings through the production script reader. Layout checks cover all four sizes, including the compact dialogue box. Saving uses the tested shared save-support implementation.
+The native VPK builds successfully. Host checks compare all four stories' visible English text and click waits with the input scripts, verify all label destinations and media hashes, and exercise the generated strings through the production script reader. Layout checks cover all four sizes, including the compact dialogue box. Saving uses the tested shared save-support implementation. The audio update still needs confirmation on Vita hardware.
 
 The save-list fix passes bounds checks for all twenty populated and empty slots, including the heading. Complete playthrough and hardware checks of the updated save/load screens are still needed.
 

@@ -2,6 +2,10 @@
 
 A native PS Vita adaptation of the mirror moon English 1.2 release, built with VitaSDK and ONScripter-JH. The included tool prepares the KiriKiri XP3 story data for this runtime on your computer.
 
+## Audio update
+
+The 01.02 runtime initializes Vita SDL_mixer format loaders explicitly, fixes looping for loose CD tracks, always uses the Vita `CD/trackXX` files, and falls back to chunk playback when streamed music cannot be opened. Missing or unsupported sound files are reported in the startup log.
+
 ## Included
 
 - Four stories and a native 24-image gallery.
@@ -19,7 +23,7 @@ A native PS Vita adaptation of the mirror moon English 1.2 release, built with V
 3. Extract your locally generated `TsukihimePlusDisc-GameData.zip` at the root of `ux0:`. It creates `ux0:data/tsukihime_plus_disc/game/`.
 4. Launch **Tsukihime Plus Disc**. Use **Triangle** for save/load/history and **Circle** to confirm or advance.
 
-Existing prepared game data works with this update. Saves reside in `ux0:data/tsukihime_plus_disc/save/`. The title ID is `TSUPL0001`; the internal app version is `01.01`, while the VPK filename remains unnumbered.
+Existing prepared game data works with this update. Saves reside in `ux0:data/tsukihime_plus_disc/save/`. The title ID is `TSUPL0001`; the internal app version is `01.02`, while the VPK filename remains unnumbered.
 
 ## Release files
 
